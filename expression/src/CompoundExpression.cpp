@@ -27,6 +27,9 @@ CompoundExpression::CompoundExpression(Connective connective,
 // Clone
 
 std::shared_ptr<Expression> CompoundExpression::clone() const {
+  if (connective_ == Connective::NEGATION) {
+    return std::make_shared<CompoundExpression>(connective_, left_->clone());
+  }
   return std::make_shared<CompoundExpression>(connective_, left_->clone(),
                                               right_->clone());
 }
