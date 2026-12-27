@@ -29,6 +29,20 @@ TEST_F(CompoundExpressionUnitTestFixture,
   EXPECT_EQ(alpha.connective(), deemath::expression::Connective::DISJUNCTION);
 }
 
+TEST(CompoundExpressionUnitTest, CloneNegationCopiesOperand) {
+  auto p = std::make_shared<deemath::expression::Variable>("p", true);
+  deemath::expression::CompoundExpression negation(
+      deemath::expression::Connective::NEGATION, p);
+
+  auto copy = negation.clone();
+  ASSERT_NE(copy, nullptr);
+  EXPECT_FALSE(copy->evaluate());
+
+  p->value(false);
+  EXPECT_TRUE(negation.evaluate());
+  EXPECT_FALSE(copy->evaluate());
+}
+
 TEST_F(CompoundExpressionUnitTestFixture,
        CompoundExpressionManipulatingSharedPointers) {
   deemath::expression::CompoundExpression alpha(
